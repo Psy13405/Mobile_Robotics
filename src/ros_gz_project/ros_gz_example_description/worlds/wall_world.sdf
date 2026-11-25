@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="wall_world">
+
+    <model name="simple_wall">
+      <static>true</static>
+      <pose>0 2.0 1.25 0 0 0</pose>
+
+      <link name="wall_link">
+        <collision name="wall_collision">
+          <geometry>
+            <box>
+              <size>5.0 0.2 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <visual name="wall_visual">
+          <geometry>
+            <box>
+              <size>5.0 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
