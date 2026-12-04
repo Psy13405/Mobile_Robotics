@@ -1,0 +1,7 @@
+The coordinate conversions should account for the grid origin’s orientation in the general case. 
+Your current costmap sets it to the identity quaternion, so subtracting the origin position is sufficient for that grid.
+This skeleton treats values 1–99 as traversable. Once you add graded inflation costs, you can incorporate those values 
+into the movement cost so A* prefers greater clearance. Since your current grid is rebuilt in the laser frame, find the 
+robot’s actual start position through TF; don’t assume the laser and robot origins coincide. The goal also needs to be 
+transformed into that frame. Replan as the grid changes. This version plans within the local grid only. If the goal is 
+outside it, world_to_map() should return None; choosing an intermediate goal or using a global map is a separate step.
